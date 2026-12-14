@@ -1,0 +1,6 @@
+{
+  "name": "EduPath AI",
+  "description": "AI-Powered Education & Career Intelligence Platform integrating admission guidance, student analytics, resume scoring, career recommendations, learning roadmaps, and mock interviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

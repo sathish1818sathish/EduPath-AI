@@ -1,0 +1,391 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated platform user profile with role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "photoURL": { "type": "string", "maxLength": 2048 },
+        "studentId": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted admin role assignment record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Academic and career profile for a student.",
+      "type": "object",
+      "properties": {
+        "studentCode": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "department": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "course": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "semester": { "type": "integer" },
+        "academicYear": { "type": "string", "maxLength": 32 },
+        "dateOfJoining": { "type": "string", "maxLength": 32 },
+        "attendance": { "type": "number" },
+        "cgpa": { "type": "number" },
+        "assignmentCompletion": { "type": "number" },
+        "studyHoursPerWeek": { "type": "number" },
+        "subjectMarks": { "type": "array" },
+        "skills": { "type": "array" },
+        "careerInterests": { "type": "array" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentCode", "name", "email", "department", "course", "semester", "academicYear", "attendance", "cgpa", "createdAt", "updatedAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Academic department catalog entry.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "head": { "type": "string", "maxLength": 120 },
+        "totalSeats": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Degree or program course definition.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "departmentId": { "type": "string", "maxLength": 128 },
+        "departmentName": { "type": "string", "maxLength": 120 },
+        "durationSemesters": { "type": "integer" },
+        "totalCredits": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "departmentName", "durationSemesters", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Course subject definition.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "courseName": { "type": "string", "maxLength": 150 },
+        "semester": { "type": "integer" },
+        "credits": { "type": "integer" },
+        "maxMarks": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "semester", "credits", "maxMarks", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Student attendance log entry.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "subjectName": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["present", "absent", "late"] },
+        "semester": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "subjectName", "date", "status", "semester", "createdAt"]
+    },
+    "AcademicRecord": {
+      "title": "AcademicRecord",
+      "description": "Semester academic performance and internal assessment record.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "semester": { "type": "integer" },
+        "academicYear": { "type": "string", "maxLength": 32 },
+        "sgpa": { "type": "number" },
+        "internalAverage": { "type": "number" },
+        "attendance": { "type": "number" },
+        "assignmentCompletion": { "type": "number" },
+        "studyHoursPerWeek": { "type": "number" },
+        "subjects": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "semester", "academicYear", "sgpa", "createdAt", "updatedAt"]
+    },
+    "AdmissionProfile": {
+      "title": "AdmissionProfile",
+      "description": "Saved student admission profile, eligibility analysis, saved courses, and college matches.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "age": { "type": "integer" },
+        "qualification": { "type": "string", "maxLength": 150 },
+        "previousMarks": { "type": "string", "maxLength": 200 },
+        "percentageOrCgpa": { "type": "string", "maxLength": 32 },
+        "preferredCourse": { "type": "string", "maxLength": 150 },
+        "preferredLocation": { "type": "string", "maxLength": 150 },
+        "budget": { "type": "string", "maxLength": 100 },
+        "collegePreference": { "type": "string", "enum": ["government", "private", "either"] },
+        "entranceExamDetails": { "type": "string", "maxLength": 400 },
+        "analysis": { "type": "object" },
+        "savedColleges": { "type": "array" },
+        "savedCourses": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "qualification", "preferredCourse", "createdAt", "updatedAt"]
+    },
+    "PerformancePrediction": {
+      "title": "PerformancePrediction",
+      "description": "Saved baseline and Gemini academic performance forecast snapshot.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "previousSemesterScore": { "type": "number" },
+        "internalAssessmentScore": { "type": "number" },
+        "attendancePercentage": { "type": "number" },
+        "assignmentCompletion": { "type": "number" },
+        "studyHoursPerWeek": { "type": "number" },
+        "baselinePredictedScore": { "type": "number" },
+        "expectedCategory": { "type": "string", "maxLength": 60 },
+        "riskLevel": { "type": "string", "enum": ["Low Risk", "Moderate Risk", "Elevated Risk"] },
+        "methodologyNote": { "type": "string", "maxLength": 1000 },
+        "riskIndicators": { "type": "array" },
+        "subjectStrengths": { "type": "array" },
+        "weakSubjects": { "type": "array" },
+        "improvementSuggestions": { "type": "array" },
+        "subjectForecasts": { "type": "array" },
+        "subjects": { "type": "array" },
+        "historicalSemesters": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "studentName", "baselinePredictedScore", "expectedCategory", "riskLevel", "createdAt"]
+    },
+    "ResumeAnalysis": {
+      "title": "ResumeAnalysis",
+      "description": "AI resume analysis report and scoring breakdown.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileFormat": { "type": "string", "maxLength": 20 },
+        "fileSizeBytes": { "type": "integer" },
+        "extractionMethod": { "type": "string", "maxLength": 40 },
+        "storageUrl": { "type": "string", "maxLength": 1000 },
+        "targetRole": { "type": "string", "maxLength": 120 },
+        "personalDetails": { "type": "object" },
+        "overallScore": { "type": "number" },
+        "technicalSkillScore": { "type": "number" },
+        "educationScore": { "type": "number" },
+        "projectExperienceScore": { "type": "number" },
+        "atsAssessment": { "type": "string", "maxLength": 1800 },
+        "qualificationsSummary": { "type": "string", "maxLength": 1800 },
+        "careerObjectives": { "type": "string", "maxLength": 1200 },
+        "technicalSkills": { "type": "array" },
+        "softSkills": { "type": "array" },
+        "workExperience": { "type": "array" },
+        "certifications": { "type": "array" },
+        "achievements": { "type": "array" },
+        "projectsAndInternships": { "type": "array" },
+        "strengths": { "type": "array" },
+        "weaknesses": { "type": "array" },
+        "weakSections": { "type": "array" },
+        "missingSkills": { "type": "array" },
+        "suggestions": { "type": "array" },
+        "formattingRecommendations": { "type": "array" },
+        "recommendedJobRoles": { "type": "array" },
+        "improvedSummary": { "type": "string", "maxLength": 2500 },
+        "keywords": { "type": "array" },
+        "jobDescriptionMatch": { "type": "object" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fileName", "overallScore", "createdAt"]
+    },
+    "CareerRecommendation": {
+      "title": "CareerRecommendation",
+      "description": "AI career compatibility analysis and saved career targets.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "targetIndustries": { "type": "array" },
+        "recommendations": { "type": "array" },
+        "savedCareers": { "type": "array" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "recommendations", "createdAt", "updatedAt"]
+    },
+    "LearningRoadmap": {
+      "title": "LearningRoadmap",
+      "description": "Personalized multi-stage AI learning roadmap with progress tracking.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "targetCareer": { "type": "string", "maxLength": 120 },
+        "qualification": { "type": "string", "maxLength": 120 },
+        "skillLevel": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "hoursPerDay": { "type": "number" },
+        "durationWeeks": { "type": "integer" },
+        "learningPreference": { "type": "string", "maxLength": 150 },
+        "overview": { "type": "string", "maxLength": 2000 },
+        "dailyStudyPlan": { "type": "string", "maxLength": 1500 },
+        "dailyTasks": { "type": "array" },
+        "weeklyPlans": { "type": "array" },
+        "weeklyGoals": { "type": "array" },
+        "weeklyAssessments": { "type": "array" },
+        "stages": { "type": "array" },
+        "streakDays": { "type": "integer" },
+        "completionPercentage": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "targetCareer", "stages", "completionPercentage", "createdAt", "updatedAt"]
+    },
+    "InterviewSession": {
+      "title": "InterviewSession",
+      "description": "Interactive AI mock interview session and evaluation summary.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "jobRole": { "type": "string", "maxLength": 120 },
+        "experienceLevel": { "type": "string", "maxLength": 60 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "category": { "type": "string", "maxLength": 60 },
+        "totalQuestions": { "type": "integer" },
+        "questions": { "type": "array" },
+        "evaluations": { "type": "array" },
+        "overallScore": { "type": "number" },
+        "summary": { "type": "object" },
+        "status": { "type": "string", "enum": ["in_progress", "completed"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "jobRole", "category", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification item.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["academic", "ai", "admission", "system"] },
+        "read": { "type": "boolean" },
+        "link": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "message", "read", "createdAt"]
+    },
+    "PlatformSetting": {
+      "title": "PlatformSetting",
+      "description": "Institution-level configuration managed by administrators.",
+      "type": "object",
+      "properties": {
+        "institutionName": { "type": "string", "maxLength": 150 },
+        "academicYear": { "type": "string", "maxLength": 32 },
+        "minAttendanceThreshold": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["institutionName", "academicYear", "minAttendanceThreshold", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles and role bindings."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted admin UID registry."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student directory and academic records."
+    },
+    "/departments/{deptId}": {
+      "schema": { "$ref": "#/entities/Department" },
+      "description": "Academic departments."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Academic courses."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Course subjects."
+    },
+    "/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Attendance tracking records."
+    },
+    "/academic_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AcademicRecord" },
+      "description": "Semester academic performance records."
+    },
+    "/admission_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/AdmissionProfile" },
+      "description": "Student admission eligibility profiles."
+    },
+    "/performance_predictions/{predictionId}": {
+      "schema": { "$ref": "#/entities/PerformancePrediction" },
+      "description": "Saved performance prediction snapshots."
+    },
+    "/resume_analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/ResumeAnalysis" },
+      "description": "AI resume analysis history."
+    },
+    "/career_recommendations/{recId}": {
+      "schema": { "$ref": "#/entities/CareerRecommendation" },
+      "description": "AI career recommendation profiles."
+    },
+    "/learning_roadmaps/{roadmapId}": {
+      "schema": { "$ref": "#/entities/LearningRoadmap" },
+      "description": "Personalized learning roadmaps."
+    },
+    "/interview_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/InterviewSession" },
+      "description": "AI mock interview sessions."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications."
+    },
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSetting" },
+      "description": "Global platform configuration."
+    }
+  }
+}
